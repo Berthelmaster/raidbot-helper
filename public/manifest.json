@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Raidbot Helper",
+  "description": "A polished starter template for building Chrome extensions with TypeScript, React, and Vite.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.raidbots.com/*"],
+  "action": {
+    "default_title": "Raidbot Helper",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.raidbots.com/simbot/droptimizer*"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
