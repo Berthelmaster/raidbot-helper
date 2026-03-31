@@ -18,6 +18,15 @@ interface ActiveTabState {
   isSupportedPage: boolean;
 }
 
+function formatRunSummary(
+  run: Pick<SavedRun, 'sourceLabel' | 'raidDifficulty' | 'dungeonName' | 'dungeonLevel' | 'extraSelections'>
+): string {
+  return [run.sourceLabel, run.raidDifficulty, run.dungeonName, run.dungeonLevel, ...run.extraSelections]
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .join(' | ');
+}
+
 function getActiveTab(): Promise<ActiveTabState> {
   return new Promise((resolve, reject) => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -237,12 +246,7 @@ export default function App() {
                 <div className="source-item" key={run.id}>
                   <span>
                     <strong>{run.label}</strong>
-                    <small>
-                      {run.sourceLabel}
-                      {run.raidDifficulty ? ` | ${run.raidDifficulty}` : ''}
-                      {run.dungeonName ? ` | ${run.dungeonName}` : ''}
-                      {run.dungeonLevel ? ` | +${run.dungeonLevel}` : ''}
-                    </small>
+                    <small>{formatRunSummary(run)}</small>
                   </span>
                 </div>
               ))}

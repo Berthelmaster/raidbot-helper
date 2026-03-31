@@ -213,10 +213,16 @@ h1 {
   width: 100%;
   border-radius: 14px;
   border: 1px solid rgba(228, 195, 128, 0.18);
-  background: rgba(255, 243, 215, 0.06);
+  background: rgba(24, 16, 10, 0.92);
   color: #f4e6c3;
   padding: 12px 14px;
   font: inherit;
+}
+
+.profile-select option,
+.profile-select optgroup {
+  background: #1a120c;
+  color: #f4e6c3;
 }
 
 .loading-state {
